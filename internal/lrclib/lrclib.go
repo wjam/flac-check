@@ -7,7 +7,7 @@ import (
 
 	"github.com/wjam/flac-check/internal/cache"
 
-	"github.com/carlmjohnson/requests"
+	"github.com/gophertools/requests/v2"
 )
 
 type Client struct {
