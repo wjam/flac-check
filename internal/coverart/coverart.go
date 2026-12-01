@@ -6,7 +6,7 @@ import (
 
 	"github.com/wjam/flac-check/internal/cache"
 
-	"github.com/carlmjohnson/requests"
+	"github.com/gophertools/requests/v2"
 )
 
 type Client struct {
@@ -54,7 +54,7 @@ func (c Client) GetCoverArtFromMusicBrainzReleaseID(ctx context.Context, release
 func (c Client) FetchImage(ctx context.Context, url string) ([]byte, error) {
 	var img bytes.Buffer
 	if err := requests.New(c.configs...).BaseURL(url).
-		ToBytesBuffer(&img).Fetch(ctx); err != nil {
+		Handle(requests.ToBytesBuffer(&img)).Fetch(ctx); err != nil {
 		return nil, err
 	}
 

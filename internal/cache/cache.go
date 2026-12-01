@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/carlmjohnson/requests"
+	"github.com/gophertools/requests/v2"
 	"golang.org/x/time/rate"
 
 	"github.com/wjam/flac-check/internal/logging"
