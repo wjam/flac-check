@@ -1,6 +1,6 @@
 module github.com/wjam/flac-check/tools/whydeadcode
 
-go 1.27.3
+go 1.27.4
 
 tool github.com/aarzilli/whydeadcode
 
