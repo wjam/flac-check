@@ -1,6 +1,6 @@
 module github.com/wjam/flac-check
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/go-flac/flacpicture/v2 v2.0.2
