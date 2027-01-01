@@ -95,10 +95,10 @@ iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAA
 -- stdout --
 -- stderr --
 level=DEBUG msg="Processing album" path=artist1/album1
-level=DEBUG msg="GET __LRCLIB_BASEURL__/get?album_name=album1&artist_name=artist1&track_name=track1" status=200 path=artist1/album1 track=track1.flac
+level=DEBUG msg="Remote HTTP call" status=200 method=GET url="__LRCLIB_BASEURL__/get?album_name=album1&artist_name=artist1&track_name=track1" path=artist1/album1 track=track1.flac
 level=WARN msg="Updated track" tags.LYRICS="something synced" path=artist1/album1 track=track1.flac
 level=DEBUG msg="Processing album" path=artist1/album2
-level=DEBUG msg="GET __MUSICBRAINZ__/release/releaseID2?inc=release-groups+genres" status=200 path=artist1/album2 track=track1.flac
-level=DEBUG msg="GET __COVERART_BASEURL__/releaseID2" status=200 path=artist1/album2 track=track1.flac
-level=DEBUG msg="GET __IMGSERVER_BASEURL__/album2.png" status=200 path=artist1/album2 track=track1.flac
+level=DEBUG msg="Remote HTTP call" status=200 method=GET url="__MUSICBRAINZ__/release/releaseID2?inc=release-groups+genres" path=artist1/album2 track=track1.flac
+level=DEBUG msg="Remote HTTP call" status=200 method=GET url=__COVERART_BASEURL__/releaseID2 path=artist1/album2 track=track1.flac
+level=DEBUG msg="Remote HTTP call" status=200 method=GET url=__IMGSERVER_BASEURL__/album2.png path=artist1/album2 track=track1.flac
 level=WARN msg="Updated track" picture.url=__IMGSERVER_BASEURL__/album2.png picture.mime=image/png picture.height=1 picture.width=1 path=artist1/album2 track=track1.flac

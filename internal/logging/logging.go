@@ -2,7 +2,6 @@ package logging
 
 import (
 	"context"
-	"fmt"
 	"log/slog"
 	"net/http"
 	"time"
@@ -12,11 +11,13 @@ func HTTP(req *http.Request, res *http.Response, err error, duration time.Durati
 	attrs := []any{
 		slog.Duration("duration", duration),
 		slog.Int("status", res.StatusCode),
+		slog.String("method", req.Method),
+		slog.String("url", req.URL.String()),
 	}
 	if err != nil {
 		attrs = append(attrs, slog.String("error", err.Error()))
 	}
-	FromContext(req.Context()).DebugContext(req.Context(), fmt.Sprintf("%s %s", req.Method, req.URL.String()), attrs...)
+	FromContext(req.Context()).DebugContext(req.Context(), "Remote HTTP call", attrs...)
 }
 
 type contextKey int

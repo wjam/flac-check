@@ -40,5 +40,5 @@ Content-Type: application/json
 -- stdout --
 -- stderr --
 level=DEBUG msg="Processing album" path=artist1/album1
-level=DEBUG msg="GET __MUSICBRAINZ__/release/releaseID2?inc=release-groups+genres" status=200 path=artist1/album1 track=track1.flac
+level=DEBUG msg="Remote HTTP call" status=200 method=GET url="__MUSICBRAINZ__/release/releaseID2?inc=release-groups+genres" path=artist1/album1 track=track1.flac
 level=WARN msg="Saving changes to track" tags.GENRE=__TAG_REMOVED__ path=artist1/album1 track=track1.flac
